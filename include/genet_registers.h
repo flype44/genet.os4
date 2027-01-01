@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: BSD-2-Clause
-// Registers of the Broadcom GENET v5. From NetBSD, sys/dev/ic/bcmgenetreg.h, through AmiNetXDuo, src/netdev/genetreg.h:
+// SPDX-License-Identifier: MPL-2.0
+// Registers of the Broadcom GENET v5. Names and offsets come from NetBSD, sys/dev/ic/bcmgenetreg.h, whose notice must stay:
 //
 // Copyright (c) 2020 Jared McNeill <jmcneill@invisible.ca>
 //

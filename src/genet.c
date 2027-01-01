@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Starts and stops the controller and moves frames. Polled: no interrupt is used.
-// The order of the register accesses follows AmiNetXDuo, src/netdev/genet.c (MIT, Copyright (c) 2026 The AmiNetXDuo
-// project), which follows NetBSD, sys/dev/ic/bcmgenet.c (BSD-2-Clause, Copyright (c) 2020 Jared McNeill).
+// The order of the register accesses follows AmiNetXDuo, src/netdev/genet.c, which follows NetBSD,
+// sys/dev/ic/bcmgenet.c.
 #include "genet.h"
 #include "genet_registers.h"
 

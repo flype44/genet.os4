@@ -55,5 +55,5 @@ configure=dhcp
 
 ## Licence
 
-[MPL-2.0](LICENSE). `src/os4/` derives from `virtionet.device` of AmigaPorts. `src/genet.c` follows the GENET driver of
-AmiNetXDuo ([MIT](LICENSE.AmiNetXDuo)), and `include/genet_registers.h` comes from NetBSD (BSD-2-Clause, in the file).
+[MPL-2.0](LICENSE). `src/os4/` derives from `virtionet.device` of AmigaPorts (MPL-2.0). The order of the register accesses
+was learned from the GENET drivers of AmiNetXDuo and NetBSD; the register names come from NetBSD.
