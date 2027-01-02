@@ -2,7 +2,8 @@
 
 SANA-II driver for the Ethernet port of the Raspberry Pi 4 and 400 (Broadcom GENET v5), for AmigaOS 4.1 Classic under Emu68.
 
-**State: 0.1, tried in QEMU only.** With Roadshow, DHCP and ping work there. It has not run on a board yet.
+**State: 0.1, runs on a Raspberry Pi 400** (2027-01-02, Roadshow): 1000 Mbit/s, DHCP, files of 2 MB both ways at about
+3 MB/s, compared. Not tried: a Pi 4, long runs, other speeds of the link on a board.
 
 - Polled, 250 times a second: no interrupt of the Pi reaches AmigaOS 4 under Emu68 today.
 - The controller takes every frame, the driver sorts them. Any multicast address works.

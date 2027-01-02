@@ -139,6 +139,7 @@ static BOOL validAddress(const UBYTE* mac)
 static BOOL findAddress(struct Genet* genet)
 {
     if (!validAddress(genet->mac)) {
+        genetLeaveReset(genet);
         const ULONG high = genetRead(genet, UMAC_MAC0);
         const ULONG low = genetRead(genet, UMAC_MAC1);
 

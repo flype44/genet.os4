@@ -31,6 +31,8 @@ struct Genet {
 
 bool genetProbe(struct Genet* genet);
 bool genetStart(struct Genet* genet);
+// Before any access to the registers of the MAC (UMAC_...)
+void genetLeaveReset(const struct Genet* genet);
 void genetStop(struct Genet* genet);
 
 // Ask the PHY. Returns true if the link has changed

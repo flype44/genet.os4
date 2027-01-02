@@ -18,6 +18,8 @@ enum { ARG_TO, ARG_STOP, ARG_COUNT };
 
 // Registers of the GENET v5, all little-endian
 #define SYS_REV_CTRL 0x0000
+#define SYS_RBUF_FLUSH_CTRL 0x0008
+#define SYS_RBUF_FLUSH_RESET 2
 #define INTRL2_0_MASK_SET 0x0210
 #define INTRL2_1_MASK_SET 0x0250
 #define UMAC_CMD 0x0808
@@ -50,6 +52,12 @@ static void writeRegister(ULONG base, ULONG offset, ULONG value)
 static LONG stopController(ULONG base)
 {
     const ULONG running = (readRegister(base, RX_DMA_CONTROL) | readRegister(base, TX_DMA_CONTROL)) & 1;
+
+    // Each access to a register of the MAC (UMAC_...) is a bus error while it is in reset
+    if (readRegister(base, SYS_RBUF_FLUSH_CTRL) & SYS_RBUF_FLUSH_RESET) {
+        writeRegister(base, SYS_RBUF_FLUSH_CTRL, 0);
+        Delay(1);
+    }
 
     writeRegister(base, INTRL2_0_MASK_SET, 0xffffffff);
     writeRegister(base, INTRL2_1_MASK_SET, 0xffffffff);

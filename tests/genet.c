@@ -23,6 +23,12 @@ static uint32_t* reg(uint32_t offset)
     return &registers[offset / 4];
 }
 
+// The MAC's registers, MDIO included, answer with a bus error while it is in reset
+static void checkReset(uint32_t offset)
+{
+    assert(offset < 0x800 || offset >= 0x1000 || !(*reg(SYS_RBUF_FLUSH_CTRL) & SYS_RBUF_FLUSH_RESET));
+}
+
 static void mdio(uint32_t value)
 {
     const unsigned index = value >> 16 & 31;
@@ -83,12 +89,14 @@ static bool arrive(const void* frame, uint32_t length, uint32_t errors)
 uint32_t genetRead(const struct Genet* genet, uint32_t offset)
 {
     (void)genet;
+    checkReset(offset);
     return *reg(offset);
 }
 
 void genetWrite(const struct Genet* genet, uint32_t offset, uint32_t value)
 {
     (void)genet;
+    checkReset(offset);
 
     // The indexes of a running engine cannot be set back
     if (offset == RING(TX_DMA, RING_THEIR_INDEX) || offset == RING(RX_DMA, RING_THEIR_INDEX)) {
@@ -223,6 +231,8 @@ int main(void)
 {
     struct Genet genet = { .memory = memory, .physical = PHYSICAL, .phy = 1, .mac = { 2, 0x11, 0x22, 0x33, 0x44, 0x55 } };
 
+    // As a board may leave it: see genetLeaveReset()
+    *reg(SYS_RBUF_FLUSH_CTRL) = SYS_RBUF_FLUSH_RESET;
     testStart(&genet);
     testLink(&genet);
     testSend(&genet);

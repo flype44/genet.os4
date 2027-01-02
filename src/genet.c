@@ -81,6 +81,16 @@ bool genetProbe(struct Genet* genet)
     return major == 6 || major == 7;
 }
 
+void genetLeaveReset(const struct Genet* genet)
+{
+    // The firmware may leave the MAC in reset. Each access to its registers is then a bus error, which the processor
+    // gets as a system error
+    if (genetRead(genet, SYS_RBUF_FLUSH_CTRL) & SYS_RBUF_FLUSH_RESET) {
+        genetWrite(genet, SYS_RBUF_FLUSH_CTRL, 0);
+        genetDelay(10);
+    }
+}
+
 void genetStop(struct Genet* genet)
 {
     genetWrite(genet, INTRL2_0_SET_MASK, 0xffffffff);
@@ -145,6 +155,8 @@ static void startRing(const struct Genet* genet, uint32_t dma, uint32_t count, u
 bool genetStart(struct Genet* genet)
 {
     const uint8_t* mac = genet->mac;
+
+    genetLeaveReset(genet);
 
     // The engines first: a write to the index of a running engine has no effect
     genetStop(genet);
